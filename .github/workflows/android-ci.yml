@@ -67,6 +67,7 @@ jobs:
           arch: x86_64
           script: ./gradlew --no-daemon connectedDebugAndroidTest
         env:
+          ANDROID_I_WANT_MY_TCG: "yes"
           NOOR_DEBUG_KEYSTORE_PASSWORD: ${{ secrets.NOOR_DEBUG_KEYSTORE_PASSWORD }}
 
       - name: Upload debug APK
