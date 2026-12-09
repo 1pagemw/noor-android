@@ -31,6 +31,12 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android API 37.2 platform
+        run: sdkmanager "platforms;android-37.2"
+
       - name: Prepare stable development signing key
         env:
           NOOR_DEBUG_KEYSTORE_BASE64: ${{ secrets.NOOR_DEBUG_KEYSTORE_BASE64 }}
